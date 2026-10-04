@@ -2,13 +2,32 @@
 
 | 문서 | 역할 | 현재 상태 |
 |---|---|---|
-| `cohort_retention_findings.md` | 첫 구매월 코호트와 구매 간격 발견 | 결과 해석 |
-| `customer_value_methodology.md` | 관측 고객가치 지표 정의 | 방법론 |
-| `psm_methodology.md` | 72쌍 매칭 방법과 결과 한계 | 방법론 |
-| `causal_identification_review.md` | 쿠폰 비교가 식별하는 것과 필요한 로그 | 방법론 |
-| `ab_test_design.md` | 3-arm 무작위 실험 초안 | 운영값 확정 전 |
-| `team_project_presentation.pdf` | 초기 4인 팀 프로젝트 발표자료 | 당시 분석 과정 보존용 |
+| [첫 구매 코호트 결과](cohort_retention_findings.md) | 첫 구매월 코호트와 구매 간격 발견 | 결과 해석 |
+| [관측 고객가치 정의](customer_value_methodology.md) | 관측 고객가치 지표 정의 | 방법론 |
+| [쿠폰 매칭 방법](psm_methodology.md) | 72쌍 매칭 방법과 결과 한계 | 방법론 |
+| [인과 식별 가능성](causal_identification_review.md) | 쿠폰 비교가 식별하는 것과 필요한 로그 | 방법론 |
+| [A/B 테스트 설계](ab_test_design.md) | 3-arm 무작위 실험 초안 | 운영값 확정 전 |
+| [초기 팀 발표자료](team_project_presentation.pdf) | 초기 4인 팀 프로젝트 발표자료 | 당시 분석 과정 보존용 |
 
 `LTV`, `ATT`, `가입 funnel`이라는 표현은 각각 미래가치 모델, 대표성 있는 처치효과, 비구매 가입자까지 포함한 행동 로그가 있을 때만 사용한다.
 
 팀 발표자료는 당시의 탐색 과정과 협업 산출물을 보여주는 원본이다. 현재 지표 정의와 결론은 루트 README, `sql/`, `reports/`의 Markdown 문서를 우선한다.
+
+## 읽는 순서
+
+1. [프로젝트 README](../README.md)와 [관측 고객가치 정의](customer_value_methodology.md)에서 질문·지표·분모를 확인합니다.
+2. [코호트 결과](cohort_retention_findings.md)와 [쿠폰 매칭 방법](psm_methodology.md)에서 관측 결과를 읽습니다.
+3. [인과 식별 가능성](causal_identification_review.md)을 확인한 뒤 [A/B 테스트 설계](ab_test_design.md)를 읽습니다. 관찰 비교와 실행하지 않은 실험을 구분합니다.
+4. [재현성 점검](reproducibility.md), [SQL 실행 순서](../sql/README.md), [대시보드 설계](../tableau/dashboard_spec.md)에서 계산·전달 방식을 확인합니다.
+
+## 먼저 이해할 용어
+
+| 용어 | 이 프로젝트에서의 뜻 |
+|---|---|
+| RFM | 최근 구매 시점·구매 빈도·구매금액을 기준으로 고객을 요약하는 지표입니다. |
+| 코호트 / 리텐션 | 같은 첫 구매월의 고객 집단 / 해당 집단이 다음 기간에도 구매한 비율입니다. |
+| 관측 고객가치 | 자료의 관측 기간에 계산한 구매·매출 지표입니다. 미래 LTV를 예측한 값과 다릅니다. |
+| PSM / 성향점수 | 관측된 특성을 기준으로 비교 표본을 맞추는 방법 / 처치 집단에 속할 확률의 추정값입니다. 관측되지 않은 교란은 제거하지 못합니다. |
+| SMD | 두 집단 간 특성 차이를 표준화한 값입니다. 매칭 전후 균형을 확인합니다. |
+| ATT | 처치받은 집단의 평균 처치효과입니다. 현재 자료의 비교를 대표성 있는 ATT로 단정하지 않습니다. |
+| 3-arm 실험 | 세 조건에 무작위로 배정하는 실험 설계입니다. 이 저장소에서는 실행 전 초안입니다. |

@@ -88,7 +88,7 @@ n_per_arm = ceil(
 print(n_per_arm, n_per_arm * 3)
 ```
 
-최종 표본 크기는 실험 직전 4~8주 운영 데이터에서 eligibility 고객의 baseline과 일일 유입량을 측정한 뒤 결정한다. 예상 모집 기간은 `총 표본 / 일일 eligible 고객 수`로 계산하고, 이후 모든 고객의 60일 outcome window가 닫힐 때까지 기다린다.
+최종 표본 크기는 실험 직전 4–8주 운영 데이터에서 eligibility 고객의 baseline과 일일 유입량을 측정한 뒤 결정한다. 예상 모집 기간은 `총 표본 / 일일 eligible 고객 수`로 계산하고, 이후 모든 고객의 60일 outcome window가 닫힐 때까지 기다린다.
 
 ## 6. 분석 계획
 
