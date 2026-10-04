@@ -1,6 +1,6 @@
 # 이커머스 고객 세분화와 재구매 전략
 
-[![Portfolio quality](https://github.com/jinwon25/ecommerce-customer-segmentation/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jinwon25/ecommerce-customer-segmentation/actions/workflows/quality.yml)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) [![검증](https://github.com/jinwon25/ecommerce-customer-segmentation/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jinwon25/ecommerce-customer-segmentation/actions/workflows/quality.yml)
 
 2019년 이커머스 거래 52,924건과 고객 1,468명을 분석해 **누구를 우선 관리하고, 언제 재구매를 유도하며, 어떤 가설을 실험할지** 제안한 CRM 데이터 분석 프로젝트입니다.
 
@@ -71,7 +71,7 @@
 
 쿠폰 실험은 재구매율만 올리는지를 보는 것이 아니라 할인 비용을 반영한 증분 기여이익과 고객군별 이질적 효과까지 함께 판단하도록 [A/B 테스트 설계](./reports/ab_test_design.md)에 정리했습니다.
 
-## 프로젝트에서 보여 준 역량
+## 주요 분석 판단
 
 - 비즈니스 질문을 RFM·코호트·구매 간격·실험 KPI로 변환
 - BigQuery SQL로 고객 단위 마스터와 분석 테이블 설계
@@ -110,11 +110,13 @@
 
 ## 프로젝트 실행
 
-포트폴리오의 핵심은 위 분석 결과와 의사결정 제안이며, 아래 실행 경로는 코드·산출물의 일관성을 확인하기 위해 제공합니다.
+공개 집계 결과와 코드·산출물의 일관성은 아래 명령으로 확인할 수 있습니다.
 
 ```bash
 python -m venv .venv
+# macOS/Linux
 source .venv/bin/activate
+# Windows PowerShell에서는 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 make check
 ```
@@ -123,7 +125,7 @@ make check
 
 ## 프로젝트 정보
 
-2025년 4인 팀 프로젝트이며, 본인은 EDA·전처리·해석·시각화를 담당했습니다. 저장소의 SQL 파이프라인, 코호트·쿠폰 분석, 실험 설계, 검증 코드는 포트폴리오를 위해 함께 정리했습니다.
+2025년 4인 팀 프로젝트이며, 본인은 EDA·전처리·해석·시각화를 담당했습니다. 저장소의 SQL 파이프라인, 코호트·쿠폰 분석, 실험 설계, 검증 코드는 분석 흐름을 재현할 수 있도록 함께 정리했습니다.
 
 ---
 
