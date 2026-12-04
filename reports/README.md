@@ -2,23 +2,19 @@
 
 | 문서 | 역할 | 현재 상태 |
 |---|---|---|
-| [첫 구매 코호트 결과](cohort_retention_findings.md) | 첫 구매월 코호트와 구매 간격 발견 | 결과 해석 |
+| [첫 구매 코호트 결과](cohort_retention_findings.md) | 첫 구매 후 월별 재구매율과 구매일 사이의 간격 | 결과 해석 |
 | [관측 고객가치 정의](customer_value_methodology.md) | 관측 고객가치 지표 정의 | 방법론 |
 | [쿠폰 매칭 방법](psm_methodology.md) | 72쌍 매칭 방법과 결과 한계 | 방법론 |
 | [인과 식별 가능성](causal_identification_review.md) | 쿠폰 비교가 식별하는 것과 필요한 로그 | 방법론 |
 | [A/B 테스트 설계](ab_test_design.md) | 3-arm 무작위 실험 초안 | 운영값 확정 전 |
 | [초기 팀 발표자료](team_project_presentation.pdf) | 초기 4인 팀 프로젝트 발표자료 | 당시 분석 과정 보존용 |
 
-`LTV`, `ATT`, `가입 funnel`이라는 표현은 각각 미래가치 모델, 대표성 있는 처치효과, 비구매 가입자까지 포함한 행동 로그가 있을 때만 사용한다.
 
-팀 발표자료는 당시의 탐색 과정과 협업 산출물을 보여주는 원본이다. 현재 지표 정의와 결론은 루트 README, `sql/`, `reports/`의 Markdown 문서를 우선한다.
+팀 발표자료에는 프로젝트 당시의 분석이 담겨 있습니다. 이후 정리한 지표와 계산식은 위 보고서와 `sql/`에서 확인할 수 있습니다.
 
 ## 읽는 순서
 
-1. [프로젝트 README](../README.md)와 [관측 고객가치 정의](customer_value_methodology.md)에서 질문·지표·분모를 확인합니다.
-2. [코호트 결과](cohort_retention_findings.md)와 [쿠폰 매칭 방법](psm_methodology.md)에서 관측 결과를 읽습니다.
-3. [인과 식별 가능성](causal_identification_review.md)을 확인한 뒤 [A/B 테스트 설계](ab_test_design.md)를 읽습니다. 관찰 비교와 실행하지 않은 실험을 구분합니다.
-4. [재현성 점검](reproducibility.md), [SQL 실행 순서](../sql/README.md), [대시보드 설계](../tableau/dashboard_spec.md)에서 계산·전달 방식을 확인합니다.
+[프로젝트 README](../README.md)에서 전체 결과를 보고, 위 표에서 관심 있는 주제를 고르면 됩니다. 계산 과정을 확인하려면 [재현성 점검](reproducibility.md)과 [SQL 실행 순서](../sql/README.md)를, 차트 구성은 [대시보드 설계](../tableau/dashboard_spec.md)를 참고하세요.
 
 ## 먼저 이해할 용어
 

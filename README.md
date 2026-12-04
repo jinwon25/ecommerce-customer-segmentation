@@ -2,22 +2,17 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) [![검증](https://github.com/jinwon25/ecommerce-customer-segmentation/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jinwon25/ecommerce-customer-segmentation/actions/workflows/quality.yml)
 
-2019년 이커머스 거래 52,924건과 고객 1,468명을 분석해 **누구를 우선 관리하고, 언제 재구매를 유도하며, 어떤 가설을 실험할지** 제안한 CRM 데이터 분석 프로젝트입니다.
-
-## 문서 읽기 안내
-
-[분석 보고서 안내](reports/README.md)에서 읽는 순서와 용어 풀이를 확인할 수 있습니다.
+첫 구매 뒤 고객이 언제 돌아오는지, 어떤 고객군에 매출이 집중되는지 살펴봤습니다. 쿠폰을 사용한 고객과 클릭만 한 고객도 비교해 다음 실험에서 확인할 가설을 정했습니다.
 
 ## 프로젝트 한눈에 보기
 
 | 항목 | 내용 |
 |---|---|
-| 비즈니스 질문 | 고객가치가 어디에 집중되고, 첫 구매 이후 어느 시점에 이탈하며, 쿠폰 가설을 어떻게 검증할 것인가? |
-| 데이터 | 2019년 거래 52,924건 · 고객 1,468명 · 상품·쿠폰·마케팅·세금 정보 |
+| 데이터 | 2019년 판매 기록 52,924행(거래 상품 단위) · 고객 1,468명 · 상품·쿠폰·마케팅·세금 정보 |
 | 분석 | RFM 세분화 · 첫 구매월 코호트 · 구매 간격 · 성향점수 매칭 · A/B 테스트 설계 |
 | 도구 | BigQuery Standard SQL · Python · pandas · statsmodels · Tableau 설계 |
 | 산출물 | [분석 노트북](./notebooks/analysis_workbook.ipynb) · [SQL 파이프라인](./sql/README.md) · [팀 발표자료](./reports/team_project_presentation.pdf) |
-| 본인 역할 | EDA·전처리·해석·시각화, 팀 기여도 30% · SQL·코호트·매칭·실험 설계 구현 |
+| 팀과 역할 | 2025년 4인 팀에서 EDA·전처리·해석·시각화 담당(기여도 30%). 이 저장소에서 SQL·코호트·매칭·실험 설계를 구현 |
 
 ## 핵심 결론과 실행 제안
 
@@ -34,15 +29,13 @@
 
 ![세그먼트별 관측 매출 비중](visualizations/segment_revenue_concentration.png)
 
-성장형과 핵심 파트너가 전체 관측 매출의 68.3%를 차지했습니다. 이 결과를 바탕으로 모든 고객에게 같은 혜택을 주는 대신, 핵심 파트너에는 유지·이탈 방어를, 성장형에는 구매 빈도 상승을 목표로 하는 차등 CRM을 제안했습니다.
-
-단, RFM의 `Monetary` 자체가 누적 매출이므로 68.3%는 모델의 독립적인 성과가 아니라 **운영 대상을 어떻게 나눴을 때 어느 규모를 관리하게 되는지** 보여 주는 기술 통계입니다.
+RFM의 금액 지표인 `Monetary`에는 누적 매출이 들어갑니다. 따라서 매출 비중은 각 고객군이 차지하는 규모를 나타냅니다. 캠페인 성과는 별도 실험에서 측정해야 합니다.
 
 ### 2. 첫 구매월 코호트로 CRM 개입 시점을 탐색
 
 ![첫 구매월 코호트 리텐션](visualizations/cohort_retention_heatmap.png)
 
-관측 가능한 11개 첫 구매월 코호트의 m1 리텐션 단순평균은 9.68%였습니다. 가장 큰 이탈이 첫 구매 직후에 나타나므로 첫 주문 완료 후 30일을 두 번째 구매 유도의 우선 실험 구간으로 설정했습니다.
+첫 구매 다음 달까지 추적할 수 있었던 11개 코호트에 같은 가중치를 주어 평균을 냈습니다. 첫 주문 후 30일을 재구매 실험의 우선 구간으로 잡았습니다.
 
 일부 코호트의 m5–m7 반등은 흥미로운 재구매·계절성 가설이지만, 한 해 데이터만으로 특정 캠페인의 효과라고 해석하지 않았습니다.
 
@@ -50,7 +43,7 @@
 
 ![거래 고객 활동 단계](visualizations/purchase_activity_ladder.png)
 
-원본 고객 테이블과 거래 테이블의 고객 수가 모두 1,468명이어서 비구매 가입자를 관측할 수 없습니다. 따라서 이 차트는 가입→첫 구매 퍼널이 아니라 **이미 구매한 고객의 관측기간 내 거래 활동 단계**입니다.
+고객 테이블의 1,468명 모두 거래 기록이 있었습니다. 이 차트는 구매 이력이 있는 고객이 관측 기간에 얼마나 자주 거래했는지 보여 줍니다.
 
 또한 같은 날 여러 거래ID가 존재하므로 거래ID 수와 재구매 일수를 분리했습니다. 향후 가입일·방문·장바구니·결제 이벤트를 수집해야 실제 획득 퍼널과 단계별 전환율을 측정할 수 있습니다.
 
@@ -75,25 +68,11 @@
 
 [A/B 테스트 설계](./reports/ab_test_design.md)에는 재구매율, 할인 비용을 뺀 증분 기여이익, 고객군별 효과 차이를 함께 측정하도록 명시했습니다.
 
-## 주요 분석 판단
-
-- 비즈니스 질문을 RFM·코호트·구매 간격·실험 KPI로 변환
-- BigQuery SQL로 고객 단위 마스터와 분석 테이블 설계
-- 지표 정의가 결과를 과장하지 않도록 거래ID·구매일·가입 코호트를 구분
-- 관찰연구의 공변량 균형과 일반화 한계를 확인하고 인과 표현을 제한
-- 분석 결과를 CRM 실행 우선순위와 A/B 테스트 설계로 연결
-- 비식별 집계·테스트·노트북·차트를 함께 관리하는 분석 산출물 구성
-
 ## 바로 보기
 
-- [실행 결과가 저장된 분석 노트북](./notebooks/analysis_workbook.ipynb)
-- [초기 팀 프로젝트 발표자료](./reports/team_project_presentation.pdf)
-- [SQL 실행 순서와 해석 기준](./sql/README.md)
-- [코호트·구매 간격 분석](./reports/cohort_retention_findings.md)
-- [관측 고객가치 지표](./reports/customer_value_methodology.md)
-- [쿠폰 매칭 분석 방법론](./reports/psm_methodology.md)
-- [쿠폰 분석 식별 가능성 검토](./reports/causal_identification_review.md)
-- [A/B 테스트 설계](./reports/ab_test_design.md)
+- [보고서 안내와 용어 풀이](reports/README.md)
+- [코호트·구매 간격 분석](./reports/cohort_retention_findings.md) · [관측 고객가치 지표](./reports/customer_value_methodology.md)
+- [쿠폰 매칭 방법](./reports/psm_methodology.md) · [쿠폰 효과를 해석할 수 있는 범위](./reports/causal_identification_review.md)
 - [Tableau 대시보드 설계](./tableau/dashboard_spec.md)
 
 ## 지표 정의와 해석 범위
@@ -108,7 +87,6 @@
 | 매칭 차이 | 매칭된 72쌍의 평균 outcome 차이 | 모집단 ATT·확정적 인과효과가 아님 |
 
 - 12개월 데이터만으로 미래 생애가치를 안정적으로 추정하기 어려워 `LTV` 대신 관측 누적매출·활성월·구매일수·구매 간격을 분리했습니다.
-- 쿠폰 결과는 잔여 불균형과 제한된 공통지지 영역 때문에 실험 가설로만 사용합니다.
 - Tableau 연결 데이터와 화면 설계는 포함하지만, 공개 워크북 URL이 없으므로 게시 완료로 표현하지 않습니다.
 - 원본 데이터는 이용 조건과 개인정보 보호를 위해 저장소에 포함하지 않았습니다.
 
@@ -126,10 +104,6 @@ make check
 ```
 
 원본 데이터는 [데이콘 데이터 페이지](https://dacon.io/competitions/official/236222/data)에서 내려받을 수 있습니다. `make check`는 저장된 비식별 집계로 노트북, 테스트, Tableau용 데이터, README 차트를 확인합니다. 원본을 사용한 검증 절차와 BigQuery Standard SQL 실행 조건은 [분석 검증 안내](./reports/reproducibility.md)에 분리했습니다.
-
-## 프로젝트 정보
-
-2025년 4인 팀 프로젝트이며, 본인은 EDA·전처리·해석·시각화를 담당했습니다. 저장소의 SQL 파이프라인, 코호트·쿠폰 분석, 실험 설계, 검증 코드는 분석 흐름을 재현할 수 있도록 함께 정리했습니다.
 
 ---
 
